@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>TELOMERES — beauty in decay.</title><style>/* TELOMERES — design system */
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>TELOMERES — beauty in decay.</title><meta name="description" content="Telomeres — indie perfume house from Slovakia. Eleven fragrances about impermanence. Small batches, hand-bottled." /><meta property="og:title" content="TELOMERES — beauty in decay." /><meta property="og:description" content="Eleven fragrances about impermanence. Small batches from Slovakia." /><meta property="og:type" content="website" /><meta name="theme-color" content="#0a0908" /><style>/* TELOMERES — design system */
 @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Caveat:wght@500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap');
 
@@ -580,6 +580,51 @@ body.sk-only .en { display: none; }
 .feat-meta { padding: 28px 8px; }
 
 /* ─── Closing ─── */
+.contact-cta {
+  padding: 120px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+.cta-cell {
+  background: var(--bg);
+  padding: 56px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+.cta-link {
+  font-family: 'Special Elite', monospace;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  transition: opacity .3s;
+  display: inline-block;
+}
+.cta-link:hover { opacity: 1; }
+.cta-sub {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  opacity: 0.5;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .contact-cta { grid-template-columns: 1fr; padding: 60px 24px; }
+  .cta-cell { padding: 40px 32px; }
+}
+
 .closing { padding: 240px 80px; text-align: center; }
 .closing-text {
   font-size: clamp(48px, 7vw, 96px);
@@ -751,7 +796,7 @@ body.sk-only .en { display: none; }
 
 .prod-buy { margin-top: 56px; max-width: 460px; }
 .buy-label { font-size: 10px; opacity: 0.55; margin-bottom: 14px; }
-.size-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
+.size-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
 .size-btn {
   background: var(--bg);
   border: none;
@@ -961,7 +1006,9 @@ body.sk-only .en { display: none; }
 
 .about-meta { padding: 80px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-bottom: 200px; }
 .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px; }
+.meta-grid-3 { grid-template-columns: repeat(3, 1fr); justify-items: center; text-align: center; }
 .meta-cell { }
+.meta-grid-3 .meta-note { max-width: 260px; }
 .meta-val {
   font-size: 26px;
   letter-spacing: 0.04em;
@@ -1246,8 +1293,10 @@ body::before {
   animation: letterFade 12s ease-in-out infinite;
 }
 @keyframes letterFade {
-  0%, 60%, 100% { opacity: 1; }
-  80% { opacity: 0.15; }
+  0%, 45%, 100% { opacity: 1; }
+  58%            { opacity: 0.04; }
+  83%            { opacity: 0.04; }
+  94%            { opacity: 1; }
 }
 
 /* Perfumer signature */
@@ -1309,14 +1358,6 @@ body::before {
   font-size: 19px;
   line-height: 1.75;
 }
-.product.is-longing .story-body .story-p:first-child::first-letter {
-  font-family: 'EB Garamond', serif;
-  font-size: 64px;
-  float: left;
-  line-height: 0.9;
-  margin-right: 8px;
-  font-style: italic;
-}
 
 /* Note voice tooltip */
 .pyr-note {
@@ -1337,8 +1378,9 @@ body::before {
   font-size: 14px;
   letter-spacing: 0;
   text-transform: none;
-  white-space: nowrap;
-  max-width: 320px;
+  white-space: normal;
+  width: max-content;
+  max-width: min(320px, 90vw);
   border: 1px solid rgba(232,226,213,0.12);
   z-index: 100;
   pointer-events: none;
@@ -1369,14 +1411,16 @@ body::before {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0.6;
-  padding-top: 4px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 28px;
 }
 .diary-entry {
   font-family: 'EB Garamond', serif;
   font-style: italic;
   font-size: 18px;
   line-height: 1.7;
-  border-bottom: 1px solid rgba(232,226,213,0.07);
+  border-top: 1px solid var(--hairline);
+  padding-top: 28px;
   padding-bottom: 32px;
 }
 
@@ -1597,10 +1641,10 @@ window.FRAGRANCES = [
 ];
 
 window.SIZES = [
-  { ml: 2, en: 'sample', sk: 'vzorka', price: '€4' },
-  { ml: 5, en: 'travel', sk: 'cestovné', price: '€8' },
-  { ml: 50, en: 'full', sk: 'plné', price: '€70' },
-  { ml: 100, en: 'grand', sk: 'veľké', price: '€110' },
+  { ml: 2, en: 'sample', sk: 'vzorka', price: '€5' },
+  { ml: 5, en: 'travel', sk: 'cestovné', price: '€9' },
+  { ml: 50, en: 'full', sk: 'plné', price: '€75' },
+  { ml: 100, en: 'grand', sk: 'veľké', price: '€125' },
 ];
 
 // About copy — direct from founder
@@ -1701,7 +1745,7 @@ window.VOICE = {
 
 window.DIARY = [
   { date: 'March 2024', en: 'First batch of Baca. Wool absolute arrived in a tiny amber bottle. It smells, on its own, like a sheep that has been outside all day. I laughed.', sk: 'Prvá šarža Bacy. Absolut z vlny prišiel v malej jantárovej fľaštičke. Samotný vonia ako ovca, ktorá bola celý deň vonku. Zasmial som sa.' },
-  { date: 'June 2024', en: 'Orlando began on a bus north of Palermo. I wrote the opening on the back of a ticket — mandarin, bergamot, red orange. I still keep the ticket.', sk: 'Orlando začal v autobuse severne od Palerma. Úvod som si napísal na chrbát lístka — mandarínka, bergamot, červený pomaranč. Ten lístok si stále nechávam.' },
+  { date: 'June 2024', en: 'Orlando began as a car trip to Capo d\'Orlando. I swam in the cold sea and fell in love with this place.', sk: 'Orlando začal ako jednodňový výlet do Capo d\'Orlando. Po plávaní v chladnom mori som sa do tohto miesta zamiloval.' },
   { date: 'October 2024', en: 'Oud Damascus: three months of trials, eighteen formulas, one that finally holds. The raspberry-saffron top is the part that took the longest.', sk: 'Oud Damascus: tri mesiace skúšok, osemnásť formúl, jedna, ktorá konečne drží. Malinovo-šafranový úvod trval najdlhšie.' },
   { date: 'January 2025', en: 'Keepsake was a gift. Then it was too good to keep.', sk: 'Keepsake bol darček. Potom bol príliš pekný na to, aby zostal len jej.' },
   { date: 'April 2025', en: 'Unregulated Night — I wanted Unregulated to have a shadow. Cocoa, coffee, tobacco, a little oud. Darker. For 3am.', sk: 'Unregulated Night — chcel som, aby Unregulated mal svoj tieň. Kakao, káva, tabak, trochu oudu. Tmavšie. Na tretiu ráno.' },
@@ -2295,11 +2339,15 @@ function Nav({ view, setView, lang }) {
 }
 
 // ─── Footer ─────────────────────────────────────────────────────
-function Foot({ pageNo, total, lang }) {
+function Foot({ pageNo, total, lang, setLang }) {
   const t = (en, sk) => (lang === 'sk' ? sk : en);
   return (
     <footer className="foot">
-      <div>{t('Beauty in decay', 'Krása v pominuteľnosti')}</div>
+      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+        <button onClick={() => setLang('en')} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit', color: 'inherit', opacity: lang === 'en' ? 1 : 0.35, padding: 0 }}>EN</button>
+        <span style={{ opacity: 0.25 }}>·</span>
+        <button onClick={() => setLang('sk')} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit', color: 'inherit', opacity: lang === 'sk' ? 1 : 0.35, padding: 0 }}>SK</button>
+      </div>
       <div className="center">{t('Telomeres — A perfume house', 'Telomeres — Parfumérsky dom')}</div>
       <div className="right">{pageNo} / {total}</div>
     </footer>
@@ -2371,6 +2419,16 @@ function LandingView({ setView, setProduct, lang }) {
   const scrollRef = useRef_v(null);
   const [scrollY, setScrollY] = useState_v(0);
 
+  // Pre-compute letter animation values once — never recalculate on scroll re-renders
+  const letterTimings = React.useMemo(() => {
+    return ['beauty', 'in', 'decay.'].map(word =>
+      word.split('').map(() => {
+        const d = (15 + Math.random() * 7).toFixed(2);
+        return { dur: d, delay: (-Math.random() * parseFloat(d)).toFixed(2) };
+      })
+    );
+  }, []);
+
   useEffect_v(() => {
     const onScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -2386,19 +2444,16 @@ function LandingView({ setView, setProduct, lang }) {
         </div>
 
         <div className="hero-grid">
-          <div className="hero-meta">
-            <div className="mono">N° 00 — Manifesto</div>
-            <div className="sk mono" style={{ marginTop: 4 }}>Manifest</div>
-          </div>
+
 
           <div className="hero-center">
             <h1 className="hero-title worn fading stacked">
-              <span className="hero-line" style={{ display: 'block' }}>beauty</span>
-              <span className="hero-line italic-serif" style={{ display: 'block' }}>in</span>
-              <span className="hero-line" style={{ display: 'block' }}>{'decay.'.split('').map((c,i) => <span key={i} className="letter" style={{ animationDelay: (i * 0.4) + 's' }}>{c}</span>)}</span>
+              <span className="hero-line" style={{ display: 'block' }}>{'beauty'.split('').map((c,i) => <span key={i} className="letter" style={{ animationDuration: letterTimings[0][i].dur+'s', animationDelay: letterTimings[0][i].delay+'s' }}>{c}</span>)}</span>
+              <span className="hero-line italic-serif" style={{ display: 'block' }}>{'in'.split('').map((c,i) => <span key={i} className="letter" style={{ animationDuration: letterTimings[1][i].dur+'s', animationDelay: letterTimings[1][i].delay+'s' }}>{c}</span>)}</span>
+              <span className="hero-line" style={{ display: 'block' }}>{'decay.'.split('').map((c,i) => <span key={i} className="letter" style={{ animationDuration: letterTimings[2][i].dur+'s', animationDelay: letterTimings[2][i].delay+'s' }}>{c}</span>)}</span>
             </h1>
             <p className="hero-sub">
-              <span className="en" style={{ width: 650, display: 'inline-block' }}>indie perfume house born in Slovakia.<br/>fragrances embracing impermanence — worn close, kept briefly, allowed to fade.</span>
+              <span className="en" style={{ width: 650 }}>indie perfume house born in Slovakia.<br/>fragrances embracing impermanence — worn close, kept briefly, allowed to fade.</span>
               <span className="sk">Parfumérsky dom na Slovensku. Dvanásť vôní o pominuteľnosti —<br/>nosené blízko, uchované krátko, ponechané strácať sa.</span>
             </p>
           </div>
@@ -2407,7 +2462,6 @@ function LandingView({ setView, setProduct, lang }) {
         </div>
 
         <div className="hero-down" style={{ opacity: Math.max(0, 1 - scrollY / 200) }}>
-          <div className="mono">{t('Continue', 'Pokračovať')}</div>
           <div className="hero-down-line" />
         </div>
       </section>
@@ -2448,7 +2502,7 @@ function LandingView({ setView, setProduct, lang }) {
           <span className="mono">Plate 01</span>
         </div>
         <div className="plate-grid">
-          <Atmos tag="atmos · low light · 16:9" ratio="16 / 9" src="longing/longing.jpg" style={{ gridColumn: '1 / -1' }}>
+          <Atmos tag="atmos · low light · 16:9" ratio="16 / 8" src={window.FRAGRANCES.find(x => x.id === 'longing')?.image} style={{ gridColumn: '1 / -1' }}>
             <div className="plate-caption">
               <div className="mono" style={{ opacity: 0.5 }}>Fig. I</div>
               <div className="display" style={{ marginTop: 6, fontSize: 14, letterSpacing: '0.16em', opacity: 0.7 }}>
@@ -2492,7 +2546,7 @@ function LandingView({ setView, setProduct, lang }) {
 
         <div style={{ textAlign: 'center', marginTop: 80 }}>
           <button className="btn" onClick={() => setView('browse')}>
-            {t('See all twelve', 'Zobraziť všetkých dvanásť')} <span className="arrow">→</span>
+            {t('See all eleven', 'Zobraziť všetkých jedenásť')} <span className="arrow">→</span>
           </button>
         </div>
       </section>
@@ -2516,6 +2570,22 @@ function LandingView({ setView, setProduct, lang }) {
           ))}
         </div>
         <div style={{ textAlign: 'right', marginTop: 40 }}><Signature small /></div>
+      </section>
+
+      {/* CONTACT CTA ─────────────────────────────────── */}
+      <section style={{ padding: '0 80px 0' }}>
+        <div className="contact-cta">
+          <div className="cta-cell">
+            <div className="cta-label">{t('Order by message', 'Objednajte správou')}</div>
+            <a className="cta-link" href="https://wa.me/421904679357" target="_blank" rel="noopener noreferrer">+421 904 679 357</a>
+            <p className="cta-sub">{t('WhatsApp — samples from €5, full bottles from €75. Small batches, hand-bottled.', 'WhatsApp — vzorky od 5 €, plné fľaše od 75 €. Malé šarže, ručne plnené.')}</p>
+          </div>
+          <div className="cta-cell">
+            <div className="cta-label">{t('Follow the process', 'Sledujte proces')}</div>
+            <a className="cta-link" href="https://instagram.com/telomeresbrand" target="_blank" rel="noopener noreferrer">@telomeresbrand</a>
+            <p className="cta-sub">{t('Instagram — behind the formula, new batches, occasional thoughts on impermanence.', 'Instagram — za formulou, nové šarže, občasné myšlienky o pominuteľnosti.')}</p>
+          </div>
+        </div>
       </section>
 
       {/* CLOSING ──────────────────────────────────────── */}
@@ -2738,7 +2808,6 @@ function ProductView({ productId, setView, setProduct, lang }) {
             {window.SIZES.map((s, i) => (
               <button key={i} className={`size-btn ${size === i ? 'on' : ''}`} onClick={() => setSize(i)}>
                 <div className="sb-ml display">{s.ml} ml</div>
-                <div className="sb-name mono">{lang === 'sk' ? s.sk : s.en}</div>
                 <div className="sb-price">{s.price}</div>
               </button>
             ))}
@@ -2804,13 +2873,9 @@ function AboutView({ setView, lang }) {
       <section className="about-body">
         <div className="ab-grid">
           <aside className="ab-aside">
-            <Atmos tag="portrait · perfumer · 3:4" ratio="3 / 4" />
+            <Atmos tag="portrait · perfumer · 3:4" ratio="3 / 4" src="files/me.jpg" />
             <div className="mono faded mt-4" style={{ fontSize: 10, letterSpacing: '0.18em' }}>
-              {t('PERFUMER · BRATISLAVA', 'PARFUMÉR · BRATISLAVA')}
-            </div>
-            <div className="display mt-2" style={{ fontSize: 16, letterSpacing: '0.1em' }}>
-              {/* author signature placeholder */}
-              ——————————
+              {t('PERFUMER - MARIÁN KLEC', 'PARFUMÉR - MARIÁN KLEC')}
             </div>
           </aside>
 
@@ -2830,6 +2895,7 @@ function AboutView({ setView, lang }) {
             <p className="ab-sign worn">
               Telomeres — beauty in decay.
             </p>
+            <div className="mt-6"><Signature /></div>
           </div>
         </div>
       </section>
@@ -2860,18 +2926,14 @@ function AboutView({ setView, lang }) {
             <div className="mono faded">{t('Made by hand', 'Ručne vyrobené')}</div>
             <div className="display meta-val">{t('Small batches', 'Malé dávky')}</div>
             <p className="meta-note italic faded">
-              <span className="en">Blended, aged, bottled in Bratislava. Each batch slightly different.</span>
-              <span className="sk">Miešané, zrejúce, stáčané v Bratislave. Každá dávka trochu iná.</span>
+              <span className="en">Blended, macerated, bottled in Slovakia. Each batch slightly different.</span>
+              <span className="sk">Miešané, zrejúce a plnené na Slovensku. Každá šarža je výnimočná..</span>
             </p>
           </div>
         </div>
       </section>
 
       <section className="about-cta">
-        <p className="italic" style={{ fontSize: 22, opacity: 0.7, maxWidth: 580, margin: '0 auto', textAlign: 'center', lineHeight: 1.5 }}>
-          <span className="en">The brand writes as if it knows you will forget it,<br/>and doesn\u2019t mind.</span>
-          <span className="sk">Značka píše, akoby vedela, že na ňu zabudneš,<br/>a neprekáža jej to.</span>
-        </p>
         <div style={{ textAlign: 'center', marginTop: 56 }}>
           <button className="btn" onClick={() => setView('browse')}>
             {t('See the lineup', 'Zobraziť zostavu')} <span className="arrow">→</span>
@@ -2893,7 +2955,7 @@ function App() {
   const [tweaksOpen, setTweaksOpen] = useAS(false);
   useAE(() => { localStorage.setItem('tel.view', view); window.scrollTo(0, 0); }, [view]);
   useAE(() => { localStorage.setItem('tel.prod', product); }, [product]);
-  useAE(() => { document.body.classList.remove('bilingual', 'sk-only'); if (lang === 'sk') document.body.classList.add('sk-only'); }, [lang]);
+  useAE(() => { document.body.classList.remove('bilingual', 'sk-only'); if (lang === 'sk') document.body.classList.add('sk-only'); document.documentElement.lang = lang; }, [lang]);
   const setLang = (l) => { setLangState(l); window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { language: l } }, '*'); };
   useAE(() => { const handler = (e) => { if (!e.data) return; if (e.data.type === '__activate_edit_mode') setTweaksOpen(true); if (e.data.type === '__deactivate_edit_mode') setTweaksOpen(false); }; window.addEventListener('message', handler); window.parent.postMessage({ type: '__edit_mode_available' }, '*'); return () => window.removeEventListener('message', handler); }, []);
   const langForViews = lang === 'sk' ? 'sk' : 'en';
@@ -2903,7 +2965,7 @@ function App() {
     {view === 'browse' && <BrowseView setView={setView} setProduct={setProduct} lang={langForViews} />}
     {view === 'product' && <ProductView productId={product} setView={setView} setProduct={setProduct} lang={langForViews} />}
     {view === 'about' && <AboutView setView={setView} lang={langForViews} />}
-    <Foot pageNo={view === 'landing' ? '01' : view === 'browse' ? '02' : view === 'product' ? '03' : '04'} total="04" lang={langForViews} />
+    <Foot pageNo={view === 'landing' ? '01' : view === 'browse' ? '02' : view === 'product' ? '03' : '04'} total="04" lang={langForViews} setLang={setLang} />
     <Tweaks open={tweaksOpen} lang={lang} setLang={setLang} />
   </div>);
 }
